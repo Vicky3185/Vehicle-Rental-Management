@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Profile | VehicleRM</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+    <h3 class="text-gradient">VehicleRM RENTALS</h3>
+  </div>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-car-side"></i>
+        <span>VehicleRM</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="vehicles.html" class="nav-link">Fleet</a></li>
+        <li><a href="booking-history.html" class="nav-link">My Bookings</a></li>
+        <li><a href="profile.html" class="nav-link active">My Profile</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-sm btn-outline auth-guest-btn">Sign In</a>
+        <a href="register.html" class="btn btn-sm btn-primary auth-guest-btn">Get Started</a>
+        <button class="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container section-padding">
+    <div class="profile-grid">
+      <!-- Profile Card Summary Sidebar -->
+      <div>
+        <div class="glass-panel profile-card">
+          <div class="avatar-lg">
+            <i class="fas fa-user"></i>
+          </div>
+          <h2 id="profile-name" style="font-size: 1.4rem; font-weight: 800;">Hi User Name</h2>
+          <p id="profile-email" style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">user@domain.com</p>
+          <span class="badge-status badge-approved" id="profile-role">CUSTOMER</span>
+
+          <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <a href="booking-history.html" class="btn btn-primary" style="width:100%;">
+              <i class="fas fa-history"></i> Booking History & Receipts
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit Profile Details Form -->
+      <div class="glass-panel" style="padding: 2rem;">
+        <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+          <i class="fas fa-id-card" style="color: var(--accent-primary);"></i> Edit Personal Account Information
+        </h3>
+
+        <form id="profile-form">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="edit-name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mobile Phone</label>
+              <input type="tel" id="edit-phone" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Address</label>
+            <input type="text" id="edit-address" class="form-control">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Identity Document</label>
+              <select id="edit-identityType" class="form-control">
+                <option value="Licence">Driving Licence</option>
+                <option value="Aadhar">Aadhar Card</option>
+                <option value="Passport">Passport</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Document Number</label>
+              <input type="text" id="edit-identityNumber" class="form-control">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">
+            <i class="fas fa-save"></i> Save Profile Changes
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <i class="fas fa-car-side"></i>
+            <span>VehicleRM</span>
+          </a>
+          <p>Next-generation enterprise vehicle rental management ecosystem. Premium mobility for individuals, groups, and businesses.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Fleet Categories</h4>
+          <ul class="footer-links">
+            <li><a href="vehicles.html?category=Cars">Cars Fleet</a></li>
+            <li><a href="vehicles.html?category=Bikes">Bikes Fleet</a></li>
+            <li><a href="vehicles.html?category=Bus">Bus Fleet</a></li>
+            <li><a href="vehicles.html?category=Trucks">Commercial Trucks</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="booking.html">Calculate & Book</a></li>
+            <li><a href="about.html">About Company</a></li>
+            <li><a href="contact.html">Support & Contact</a></li>
+            <li><a href="admin.html">Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact HQ</h4>
+          <ul class="footer-links" style="font-size:0.9rem">
+            <li><i class="fas fa-map-marker-alt" style="color:var(--accent-primary)"></i> HQ Tech Park, Bengaluru</li>
+            <li><i class="fas fa-phone-alt" style="color:var(--accent-cyan)"></i> +91 98765 43210</li>
+            <li><i class="fas fa-envelope" style="color:var(--accent-emerald)"></i> support@vehiclerm.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 VehicleRM VEHICLE RENTAL SYSTEM. All Rights Reserved.</div>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

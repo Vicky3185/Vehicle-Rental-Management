@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | VehicleRM Control Panel</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+    <h3 class="text-gradient">VehicleRM RENTALS</h3>
+  </div>
+
+  <div id="admin-dashboard-root">
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="brand-logo">
+          <i class="fas fa-car-side"></i>
+          <span>VehicleRM ADMIN</span>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Main Site</a></li>
+          <li><a href="vehicles.html" class="nav-link">Vehicles Fleet</a></li>
+          <li><a href="admin.html" class="nav-link active">Dashboard</a></li>
+        </ul>
+
+        <div class="nav-actions">
+        </div>
+      </div>
+    </nav>
+
+    <div class="container section-padding">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2.5rem; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <h1 class="section-title" style="margin-bottom:0.5rem">Executive <span class="text-gradient">Dashboard</span></h1>
+          <p style="color:var(--text-secondary)">Real-time fleet statistics, customer bookings, revenue and vehicle management.</p>
+        </div>
+        <button onclick="openModal('add-vehicle-modal')" class="btn btn-primary">
+          <i class="fas fa-plus-circle"></i> Add New Vehicle
+        </button>
+      </div>
+
+      <!-- Top Metrics Analytics Grid -->
+      <div class="metrics-grid">
+        <div class="glass-card metric-card">
+          <div class="metric-icon" style="background:var(--gradient-primary)">
+            <i class="fas fa-users"></i>
+          </div>
+          <div>
+            <div class="metric-val" id="stat-total-customers">0</div>
+            <div class="metric-lbl">Total Registered Customers</div>
+          </div>
+        </div>
+
+        <div class="glass-card metric-card">
+          <div class="metric-icon" style="background:var(--gradient-cyan)">
+            <i class="fas fa-car"></i>
+          </div>
+          <div>
+            <div class="metric-val" id="stat-total-vehicles">0</div>
+            <div class="metric-lbl">Active Fleet Vehicles</div>
+          </div>
+        </div>
+
+        <div class="glass-card metric-card">
+          <div class="metric-icon" style="background:var(--gradient-emerald)">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <div>
+            <div class="metric-val" id="stat-total-bookings">0</div>
+            <div class="metric-lbl">Total Reservations</div>
+          </div>
+        </div>
+
+        <div class="glass-card metric-card">
+          <div class="metric-icon" style="background:var(--gradient-gold)">
+            <i class="fas fa-rupee-sign"></i>
+          </div>
+          <div>
+            <div class="metric-val" id="stat-total-revenue">₹0</div>
+            <div class="metric-lbl">Total Gross Revenue</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tabs Navigation -->
+      <div style="display:flex; gap:1rem; border-bottom:1px solid var(--border-color); margin-bottom:2rem;">
+        <button class="btn btn-secondary admin-tab-btn active" data-tab="bookings" style="border-radius:var(--radius-sm) var(--radius-sm) 0 0;">
+          <i class="fas fa-list-alt"></i> Reservations Management
+        </button>
+        <button class="btn btn-secondary admin-tab-btn" data-tab="vehicles" style="border-radius:var(--radius-sm) var(--radius-sm) 0 0;">
+          <i class="fas fa-truck-monster"></i> Vehicle Fleet Management
+        </button>
+        <button class="btn btn-secondary admin-tab-btn" data-tab="users" style="border-radius:var(--radius-sm) var(--radius-sm) 0 0;">
+          <i class="fas fa-user-shield"></i> Customer Records
+        </button>
+      </div>
+
+      <!-- Tab 1: Bookings Management -->
+      <div id="tab-bookings" class="admin-tab-panel">
+        <div class="glass-panel" style="padding:1.5rem; overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Customer</th>
+                <th>Vehicle</th>
+                <th>Dates</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-bookings-body">
+              <!-- Populated via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Vehicle Management -->
+      <div id="tab-vehicles" class="admin-tab-panel" style="display:none">
+        <div class="glass-panel" style="padding:1.5rem; overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Rate / Day</th>
+                <th>Availability</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-vehicles-body">
+              <!-- Populated via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Customer Management -->
+      <div id="tab-users" class="admin-tab-panel" style="display:none">
+        <div class="glass-panel" style="padding:1.5rem; overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Customer Name</th>
+                <th>Email Address</th>
+                <th>Mobile Number</th>
+                <th>Identity Document</th>
+                <th>Registered Date</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-body">
+              <!-- Populated via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Vehicle Modal -->
+  <div class="modal-overlay" id="add-vehicle-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="font-weight:800"><i class="fas fa-car" style="color:var(--accent-primary)"></i> Add Vehicle to Fleet</h3>
+        <button onclick="closeModal('add-vehicle-modal')" class="modal-close">&times;</button>
+      </div>
+      <form id="add-vehicle-form">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div class="form-group">
+            <label class="form-label">Vehicle Name</label>
+            <input type="text" id="v-name" class="form-control" placeholder="e.g. Audi A6 Matrix" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Brand</label>
+            <input type="text" id="v-brand" class="form-control" placeholder="e.g. Audi" required>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="v-category" class="form-control">
+              <option value="Cars">Cars</option>
+              <option value="Bikes">Bikes</option>
+              <option value="Bus">Bus</option>
+              <option value="Trucks">Trucks</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subcategory</label>
+            <input type="text" id="v-subcategory" class="form-control" placeholder="e.g. Luxury Car / Sports Bike" required>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem;">
+          <div class="form-group">
+            <label class="form-label">Price / Day (₹)</label>
+            <input type="number" id="v-price" class="form-control" placeholder="2500" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fuel Type</label>
+            <select id="v-fuel" class="form-control">
+              <option value="Petrol">Petrol</option>
+              <option value="Diesel">Diesel</option>
+              <option value="Electric">Electric</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Transmission</label>
+            <select id="v-transmission" class="form-control">
+              <option value="Automatic">Automatic</option>
+              <option value="Manual">Manual</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div class="form-group">
+            <label class="form-label">Mileage</label>
+            <input type="text" id="v-mileage" class="form-control" value="16 kmpl">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Seats</label>
+            <input type="number" id="v-seats" class="form-control" value="5">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Image URL</label>
+          <input type="url" id="v-image" class="form-control" placeholder="https://images.unsplash.com/photo-..." required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea id="v-desc" class="form-control" rows="2" placeholder="Vehicle features and overview..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">
+          <i class="fas fa-check"></i> Add Vehicle to System
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

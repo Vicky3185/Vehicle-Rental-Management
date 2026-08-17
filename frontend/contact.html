@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Support | VehicleRM</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-car-side"></i>
+        <span>VehicleRM</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="vehicles.html" class="nav-link">Fleet</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="contact.html" class="nav-link active">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-sm btn-outline auth-guest-btn">Sign In</a>
+        <a href="register.html" class="btn btn-sm btn-primary auth-guest-btn">Get Started</a>
+        <button class="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container section-padding">
+    <div class="text-center" style="margin-bottom: 3rem;">
+      <h1 class="section-title">Get in <span class="text-gradient">Touch</span></h1>
+      <p class="section-subtitle">Have questions or need assistance with your rental? Our support team is available 24/7.</p>
+    </div>
+
+    <div class="details-grid">
+      <div class="glass-panel" style="padding: 2rem;">
+        <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 1.5rem;"><i class="fas fa-paper-plane" style="color:var(--accent-primary)"></i> Send Us a Message</h3>
+        <form id="contact-form">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input type="text" class="form-control" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" placeholder="john@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input type="text" class="form-control" placeholder="Inquiry about Truck rental..." required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="4" placeholder="How can we help you?" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            <i class="fas fa-paper-plane"></i> Send Inquiry
+          </button>
+        </form>
+      </div>
+
+      <div>
+        <div class="glass-panel" style="padding: 2rem; margin-bottom: 1.5rem;">
+          <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 1rem;"><i class="fas fa-map-marked-alt" style="color:var(--accent-cyan)"></i> Head Office Location</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+            VehicleRM Tech Park, Outer Ring Road, Bellandur, Bengaluru, Karnataka - 560103.
+          </p>
+
+          <div style="display:flex; flex-direction:column; gap:1rem; font-size:0.95rem;">
+            <div><i class="fas fa-phone-alt" style="color:var(--accent-primary); width:24px"></i> +91 98765 43210</div>
+            <div><i class="fas fa-envelope" style="color:var(--accent-cyan); width:24px"></i> support@vehiclerm.com</div>
+            <div><i class="fas fa-clock" style="color:var(--accent-emerald); width:24px"></i> Open 24/7 Days a Week</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <i class="fas fa-car-side"></i>
+            <span>VehicleRM</span>
+          </a>
+          <p>Next-generation enterprise vehicle rental management ecosystem. Premium mobility for individuals, groups, and businesses.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Fleet Categories</h4>
+          <ul class="footer-links">
+            <li><a href="vehicles.html?category=Cars">Cars Fleet</a></li>
+            <li><a href="vehicles.html?category=Bikes">Bikes Fleet</a></li>
+            <li><a href="vehicles.html?category=Bus">Bus Fleet</a></li>
+            <li><a href="vehicles.html?category=Trucks">Commercial Trucks</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="booking.html">Calculate & Book</a></li>
+            <li><a href="about.html">About Company</a></li>
+            <li><a href="contact.html">Support & Contact</a></li>
+            <li><a href="admin.html">Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact HQ</h4>
+          <ul class="footer-links" style="font-size:0.9rem">
+            <li><i class="fas fa-map-marker-alt" style="color:var(--accent-primary)"></i> HQ Tech Park, Bengaluru</li>
+            <li><i class="fas fa-phone-alt" style="color:var(--accent-cyan)"></i> +91 98765 43210</li>
+            <li><i class="fas fa-envelope" style="color:var(--accent-emerald)"></i> support@vehiclerm.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 VehicleRM VEHICLE RENTAL SYSTEM. All Rights Reserved.</div>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      Toast.success('Thank you for contacting us! Our team will respond shortly.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

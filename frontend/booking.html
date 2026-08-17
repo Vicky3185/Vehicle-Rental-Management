@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Vehicle | VehicleRM Rental System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+    <h3 class="text-gradient">VehicleRM RENTALS</h3>
+  </div>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-car-side"></i>
+        <span>VehicleRM</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="vehicles.html" class="nav-link">Fleet</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-sm btn-outline auth-guest-btn">Sign In</a>
+        <a href="register.html" class="btn btn-sm btn-primary auth-guest-btn">Get Started</a>
+        <button class="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container section-padding">
+    <div class="text-center" style="margin-bottom: 3rem;">
+      <h1 class="section-title">Vehicle Reservation & <span class="text-gradient">Dynamic Billing</span></h1>
+      <p class="section-subtitle">Complete customer details and review live price breakdown prior to reservation.</p>
+    </div>
+
+    <div class="details-grid">
+      <!-- Left: Customer Form -->
+      <div class="glass-panel" style="padding: 2rem;">
+        <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+          <i class="fas fa-user-edit" style="color: var(--accent-primary);"></i> Customer Booking Form
+        </h3>
+
+        <form id="booking-form">
+          <div class="form-group" style="background: var(--bg-tertiary); padding: 1.25rem; border-radius: var(--radius-md); border: 2px solid var(--accent-primary); margin-bottom: 1.5rem;" id="vehicle-select-box">
+            <label class="form-label" style="font-weight: 800; color: var(--accent-primary); font-size: 1rem; display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+              <span><i class="fas fa-car-side"></i> 1. Choose Vehicle to Calculate Rent</span>
+              <a href="vehicles.html" style="font-size: 0.85rem; font-weight: 600; text-decoration: underline; color: var(--accent-primary);">Browse Fleet &rarr;</a>
+            </label>
+            <select id="vehicleSelect" class="form-control" style="font-size: 1rem; font-weight: 700; padding: 0.75rem; background: var(--bg-secondary); cursor: pointer;" required></select>
+            <div id="inline-vehicle-preview" style="margin-top: 1rem;"></div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Customer Name</label>
+              <input type="text" id="customerName" class="form-control" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mobile Number</label>
+              <input type="tel" id="customerPhone" class="form-control" placeholder="+91 9876543210" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="customerEmail" class="form-control" placeholder="name@domain.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Complete Address</label>
+            <input type="text" id="customerAddress" class="form-control" placeholder="Street, City, State, Pincode" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Identity Document</label>
+              <select id="identityType" class="form-control">
+                <option value="Driving Licence">Driving Licence</option>
+                <option value="Aadhar Card">Aadhar Card</option>
+                <option value="Passport">Passport</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Document Number</label>
+              <input type="text" id="identityNumber" class="form-control" placeholder="e.g. DL-1420110012345" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Pickup Date</label>
+              <input type="date" id="pickupDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Return Date</label>
+              <input type="date" id="returnDate" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Payment Method</label>
+            <select id="paymentMethod" class="form-control">
+              <option value="UPI">UPI (Google Pay / PhonePe / Paytm)</option>
+              <option value="Credit Card">Credit / Debit Card</option>
+              <option value="Net Banking">Net Banking</option>
+              <option value="Cash">Cash on Pickup</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Special Request (Optional)</label>
+            <textarea id="specialRequest" class="form-control" rows="2" placeholder="Child seat, airport delivery, GPS unit..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem; margin-top: 1rem;">
+            <i class="fas fa-check-circle"></i> Confirm & Submit Booking
+          </button>
+        </form>
+      </div>
+
+      <!-- Right: Selected Vehicle & Live Bill Breakdown -->
+      <div>
+        <div class="glass-panel" style="padding: 1.5rem; margin-bottom: 1.5rem;" id="selected-vehicle-card">
+          <!-- Populated dynamically via booking.js -->
+        </div>
+
+        <div class="billing-card">
+          <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fas fa-calculator" style="color: var(--accent-cyan);"></i> Live Cost Breakdown
+          </h3>
+
+          <div class="billing-line">
+            <span>Rental Duration</span>
+            <strong id="lbl-days">0 Days</strong>
+          </div>
+          <div class="billing-line">
+            <span>Vehicle Rate</span>
+            <strong id="lbl-price-day">₹0</strong>
+          </div>
+          <div class="billing-line">
+            <span>Base Rental Amount</span>
+            <strong id="lbl-base-amount">₹0</strong>
+          </div>
+          <div class="billing-line">
+            <span>GST (18% Statutory)</span>
+            <strong id="lbl-gst">₹0</strong>
+          </div>
+          <div class="billing-line">
+            <span>Refundable Security Deposit</span>
+            <strong id="lbl-deposit">₹0</strong>
+          </div>
+
+          <div class="billing-total">
+            <span>Grand Total:</span>
+            <span id="lbl-grand-total">₹0</span>
+          </div>
+
+          <div style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 0.5rem;">
+            * Security deposit is 100% refundable upon safe return of vehicle.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <i class="fas fa-car-side"></i>
+            <span>VehicleRM</span>
+          </a>
+          <p>Next-generation enterprise vehicle rental management ecosystem. Premium mobility for individuals, groups, and businesses.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Fleet Categories</h4>
+          <ul class="footer-links">
+            <li><a href="vehicles.html?category=Cars">Cars Fleet</a></li>
+            <li><a href="vehicles.html?category=Bikes">Bikes Fleet</a></li>
+            <li><a href="vehicles.html?category=Bus">Bus Fleet</a></li>
+            <li><a href="vehicles.html?category=Trucks">Commercial Trucks</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="booking.html">Calculate & Book</a></li>
+            <li><a href="about.html">About Company</a></li>
+            <li><a href="contact.html">Support & Contact</a></li>
+            <li><a href="admin.html">Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact HQ</h4>
+          <ul class="footer-links" style="font-size:0.9rem">
+            <li><i class="fas fa-map-marker-alt" style="color:var(--accent-primary)"></i> HQ Tech Park, Bengaluru</li>
+            <li><i class="fas fa-phone-alt" style="color:var(--accent-cyan)"></i> +91 98765 43210</li>
+            <li><i class="fas fa-envelope" style="color:var(--accent-emerald)"></i> support@vehiclerm.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 VehicleRM VEHICLE RENTAL SYSTEM. All Rights Reserved.</div>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

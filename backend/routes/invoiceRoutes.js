@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { getInvoice } = require('../controllers/invoiceController');
+const { protect } = require('../middleware/authMiddleware');
+
+router.use(protect);
+
+router.get('/:bookingId', getInvoice);
+
+module.exports = router;

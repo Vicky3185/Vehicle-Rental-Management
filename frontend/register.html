@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Registration | VehicleRM</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="align-items:center; justify-content:center; padding: 2rem 0;">
+
+  <div class="glass-panel" style="width: 100%; max-width: 520px; padding: 2.5rem; margin: auto;">
+    <div class="text-center" style="margin-bottom: 2rem;">
+      <a href="index.html" class="brand-logo" style="justify-content:center; margin-bottom:1rem">
+        <i class="fas fa-car-side"></i>
+        <span>VehicleRM</span>
+      </a>
+      <h2 style="font-size: 1.6rem; font-weight: 800;">Create Customer Account</h2>
+      <p style="color: var(--text-secondary); font-size: 0.9rem;">Join VehicleRM to book cars, bikes, buses and trucks instantly.</p>
+    </div>
+
+    <form id="register-form">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="name" class="form-control" placeholder="Vignesh Kumar" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mobile Number</label>
+          <input type="tel" id="phone" class="form-control" placeholder="+91 9876543210" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="email" class="form-control" placeholder="name@domain.com" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="password" class="form-control" placeholder="At least 6 characters" minlength="6" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Address</label>
+        <input type="text" id="address" class="form-control" placeholder="City, State">
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div class="form-group">
+          <label class="form-label">ID Type</label>
+          <select id="identityType" class="form-control">
+            <option value="Licence">Driving Licence</option>
+            <option value="Aadhar">Aadhar Card</option>
+            <option value="Passport">Passport</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ID Number</label>
+          <input type="text" id="identityNumber" class="form-control" placeholder="DL / Aadhar No">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.9rem; font-size: 1rem; margin-top: 1rem;">
+        <i class="fas fa-user-plus"></i> Complete Registration
+      </button>
+    </form>
+
+    <div class="text-center" style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-secondary);">
+      Already registered? <a href="login.html" style="color: var(--accent-primary); font-weight: 700;">Sign In</a>
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

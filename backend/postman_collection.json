@@ -1,0 +1,136 @@
+{
+  "info": {
+    "_postman_id": "driveindia-vehicle-rental-api-collection",
+    "name": "DriveIndia Vehicle Rental Management API",
+    "description": "Production REST API collection for DriveIndia Vehicle Rental System including Owner, Customer, Delivery, Bookings, Returns, and Payments.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Customer Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Patel\",\n  \"email\": \"aarav@example.com\",\n  \"password\": \"customer123\",\n  \"role\": \"customer\",\n  \"phone\": \"+91 98123 45678\",\n  \"address\": \"45 MG Road, Gurgaon\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] }
+          }
+        },
+        {
+          "name": "Owner / Customer Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"owner@driveindia.com\",\n  \"password\": \"owner123\",\n  \"loginType\": \"owner\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Get Current User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "auth", "me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vehicles Catalog",
+      "item": [
+        {
+          "name": "Get Vehicles (Filter & Sort)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/vehicles?category=SUV&sortBy=price_asc", "host": ["{{baseUrl}}"], "path": ["api", "vehicles"] }
+          }
+        },
+        {
+          "name": "Create Vehicle (Owner Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{ownerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mahindra Thar 4x4\",\n  \"category\": \"SUV\",\n  \"brand\": \"Mahindra\",\n  \"model\": \"2025 Hardtop\",\n  \"fuelType\": \"Petrol\",\n  \"transmission\": \"Manual\",\n  \"mileage\": \"13 km/l\",\n  \"seats\": 4,\n  \"pricePerDay\": 3800,\n  \"description\": \"Iconic offroader\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/vehicles", "host": ["{{baseUrl}}"], "path": ["api", "vehicles"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Owner Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Metrics & Charts",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{ownerToken}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/owner/dashboard", "host": ["{{baseUrl}}"], "path": ["api", "owner", "dashboard"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings & Payments",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleId\": \"veh_1\",\n  \"pickupDate\": \"2026-08-01\",\n  \"returnDate\": \"2026-08-04\",\n  \"pickupTime\": \"10:00 AM\",\n  \"returnTime\": \"10:00 AM\",\n  \"bookingPurpose\": \"Outstation Vacation\",\n  \"location\": \"New Delhi Hub\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/bookings", "host": ["{{baseUrl}}"], "path": ["api", "bookings"] }
+          }
+        },
+        {
+          "name": "Process Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{customerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": \"bk_1\",\n  \"paymentMethod\": \"UPI\",\n  \"simulatedStatus\": \"Success\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/payments/process", "host": ["{{baseUrl}}"], "path": ["api", "payments", "process"] }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" },
+    { "key": "ownerToken", "value": "" },
+    { "key": "customerToken", "value": "" }
+  ]
+}

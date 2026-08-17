@@ -1,0 +1,10 @@
+{
+  "name": "antigravity-vehicle-rental-system",
+  "version": "1.0.0",
+  "description": "ANTIGRAVITY Vehicle Rental Management System Root Launcher",
+  "scripts": {
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend start",
+    "seed": "npm --prefix backend run seed"
+  }
+}

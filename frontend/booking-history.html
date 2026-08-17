@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Booking History | VehicleRM</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+    <h3 class="text-gradient">VehicleRM RENTALS</h3>
+  </div>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-car-side"></i>
+        <span>VehicleRM</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="vehicles.html" class="nav-link">Fleet</a></li>
+        <li><a href="booking-history.html" class="nav-link active">My Bookings</a></li>
+        <li><a href="profile.html" class="nav-link">My Profile</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-sm btn-outline auth-guest-btn">Sign In</a>
+        <a href="register.html" class="btn btn-sm btn-primary auth-guest-btn">Get Started</a>
+        <button class="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container section-padding">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2.5rem; flex-wrap:wrap; gap:1rem;">
+      <div>
+        <h1 class="section-title" style="margin-bottom:0.5rem">My Booking <span class="text-gradient">History</span></h1>
+        <p style="color:var(--text-secondary)">Review reservation statuses and download official GST booking receipts.</p>
+      </div>
+      <a href="booking.html" class="btn btn-primary"><i class="fas fa-plus"></i> New Reservation</a>
+    </div>
+
+    <div class="glass-panel" style="padding: 1.5rem; overflow-x: auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Vehicle</th>
+            <th>Rental Dates</th>
+            <th>Grand Total</th>
+            <th>Approval Status</th>
+            <th>Payment</th>
+            <th>Receipt</th>
+          </tr>
+        </thead>
+        <tbody id="booking-history-table-body">
+          <!-- Populated via js/profile.js -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Printable Receipt Modal -->
+  <div class="modal-overlay" id="receipt-modal">
+    <div class="modal-content" id="receipt-modal-content">
+      <!-- Populated via viewReceipt() -->
+    </div>
+  </div>
+
+  <!-- Interactive Payment Modal -->
+  <div class="modal-overlay" id="payment-modal">
+    <div class="modal-content" id="payment-modal-content">
+      <!-- Populated via openPaymentModal() -->
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <i class="fas fa-car-side"></i>
+            <span>VehicleRM</span>
+          </a>
+          <p>Next-generation enterprise vehicle rental management ecosystem. Premium mobility for individuals, groups, and businesses.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Fleet Categories</h4>
+          <ul class="footer-links">
+            <li><a href="vehicles.html?category=Cars">Cars Fleet</a></li>
+            <li><a href="vehicles.html?category=Bikes">Bikes Fleet</a></li>
+            <li><a href="vehicles.html?category=Bus">Bus Fleet</a></li>
+            <li><a href="vehicles.html?category=Trucks">Commercial Trucks</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="booking.html">Calculate & Book</a></li>
+            <li><a href="about.html">About Company</a></li>
+            <li><a href="contact.html">Support & Contact</a></li>
+            <li><a href="admin.html">Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact HQ</h4>
+          <ul class="footer-links" style="font-size:0.9rem">
+            <li><i class="fas fa-map-marker-alt" style="color:var(--accent-primary)"></i> HQ Tech Park, Bengaluru</li>
+            <li><i class="fas fa-phone-alt" style="color:var(--accent-cyan)"></i> +91 98765 43210</li>
+            <li><i class="fas fa-envelope" style="color:var(--accent-emerald)"></i> support@vehiclerm.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 VehicleRM VEHICLE RENTAL SYSTEM. All Rights Reserved.</div>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

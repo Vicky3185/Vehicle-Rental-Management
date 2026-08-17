@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="VehicleRM Vehicle Rental Management System - Premium Cars, Bikes, Buses, and Trucks for Rent at Affordable Daily Rates.">
+  <title>VehicleRM | Premium Vehicle Rental Management System</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+    <h3 class="text-gradient" style="font-weight: 800; font-size: 1.25rem;">VehicleRM RENTALS</h3>
+  </div>
+
+  <!-- Animated Glass Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <i class="fas fa-car-side"></i>
+        <span>VehicleRM</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="vehicles.html" class="nav-link">Fleet</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-sm btn-outline auth-guest-btn">Sign In</a>
+        <a href="register.html" class="btn btn-sm btn-primary auth-guest-btn">Get Started</a>
+        <button class="hamburger" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tag">
+          <i class="fas fa-bolt"></i> Enterprise Grade Mobility Solutions
+        </div>
+        <h1 class="hero-title">
+          Drive Excellence with <span class="text-gradient">VehicleRM</span> Rentals
+        </h1>
+        <p class="hero-desc">
+          Rent premium Cars, Sports Bikes, Passenger Buses, and Commercial Trucks instantly. Seamless booking, zero hidden
+          fees, and 24/7 road assistance.
+        </p>
+
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <a href="vehicles.html" class="btn btn-primary" style="padding:1rem 2rem;">
+            <i class="fas fa-compass"></i> Explore Fleet
+          </a>
+          <a href="booking.html" class="btn btn-secondary" style="padding:1rem 2rem;">
+            <i class="fas fa-calculator"></i> Calculate Rent
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="stat-number"><span class="counter-val" data-target="500">0</span>+</div>
+            <div class="stat-label">Verified Vehicles</div>
+          </div>
+          <div>
+            <div class="stat-number"><span class="counter-val" data-target="25">0</span>K+</div>
+            <div class="stat-label">Happy Rentals</div>
+          </div>
+          <div>
+            <div class="stat-number"><span class="counter-val" data-target="99">0</span>%</div>
+            <div class="stat-label">Customer Satisfaction</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-img-box glass-panel hero-slider-container" id="hero-slider">
+        <div class="hero-slider-wrapper">
+          <div class="hero-slider-track" id="hero-slider-track">
+            <div class="hero-slide active">
+              <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80"
+                alt="Mercedes Maybach S-Class">
+              <div class="slide-badge">
+                <span class="badge-tag"><i class="fas fa-crown"></i>Executive SUV</span>
+                <span class="badge-title">Range Rover Autobiography</span>
+              </div>
+            </div>
+            <div class="hero-slide">
+              <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80"
+                alt="Porsche 911 Carrera">
+              <div class="slide-badge">
+                <span class="badge-tag"><i class="fas fa-bolt"></i> Sports Performance</span>
+                <span class="badge-title">Porsche 911 Carrera</span>
+              </div>
+            </div>
+            <div class="hero-slide">
+              <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80"
+                alt="BMW M5 Competition">
+              <div class="slide-badge">
+                <span class="badge-tag"><i class="fas fa-gem"></i> Premium Sedan</span>
+                <span class="badge-title">BMW M5 Competition</span>
+              </div>
+            </div>
+            <div class="hero-slide">
+              <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=800&q=80"
+                alt="Audi RS e-tron GT">
+              <div class="slide-badge">
+                <span class="badge-tag"><i class="fas fa-charging-station"></i> Electric Performance</span>
+                <span class="badge-title">Audi RS e-tron GT</span>
+              </div>
+            </div>
+            <div class="hero-slide">
+              <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80"
+                alt="Range Rover Autobiography">
+              <div class="slide-badge">
+                <span class="badge-tag"><i class="fas fa-shield-alt"></i> Ultra Luxury</span>
+                <span class="badge-title">Mercedes Maybach S-Class</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider Pagination Dots -->
+        <div class="slider-dots" id="slider-dots">
+          <span class="dot active" data-index="0"></span>
+          <span class="dot" data-index="1"></span>
+          <span class="dot" data-index="2"></span>
+          <span class="dot" data-index="3"></span>
+          <span class="dot" data-index="4"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Search Bar Widget -->
+  <div class="container">
+    <div class="glass-panel search-widget">
+      <form class="search-widget-form" action="vehicles.html" method="GET">
+        <div class="form-group" style="margin:0;">
+          <label class="form-label"><i class="fas fa-th-list"></i> Category</label>
+          <select name="category" class="form-control">
+            <option value="">All Categories</option>
+            <option value="Cars">Cars</option>
+            <option value="Bikes">Bikes</option>
+            <option value="Bus">Bus</option>
+            <option value="Trucks">Trucks</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label"><i class="fas fa-search"></i> Search Vehicle</label>
+          <input type="text" name="search" class="form-control" placeholder="e.g. BMW, Tesla, RE 350...">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label"><i class="fas fa-sort-amount-down"></i> Sort By</label>
+          <select name="sort" class="form-control">
+            <option value="">Default Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <button type="submit" class="btn btn-primary" style="width:100%; height:46px;">
+            <i class="fas fa-filter"></i> Search Fleet
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Vehicle Categories Showcase -->
+  <section class="section-padding">
+    <div class="container text-center">
+      <h2 class="section-title">Explore Multi-Category <span class="text-cyan">Fleet</span></h2>
+      <p class="section-subtitle">From sleek urban electric cars to heavy industrial trucks, we supply vehicles for
+        every travel & transport requirement.</p>
+
+      <div
+        style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.5rem; margin-top:2rem;">
+        <a href="vehicles.html?category=Cars" class="glass-card" style="padding:2rem 1.5rem; text-align:center;">
+          <div
+            style="width:60px; height:60px; border-radius:50%; background:rgba(99, 102, 241, 0.15); display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem auto; font-size:1.6rem; color:var(--accent-primary)">
+            <i class="fas fa-car"></i>
+          </div>
+          <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.5rem">Cars</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary)">Sedan, SUV, Luxury, Electric & Hatchbacks</p>
+          <span
+            style="display:inline-block; margin-top:1rem; font-size:0.85rem; font-weight:700; color:var(--accent-primary)">From
+            ₹700/day &rarr;</span>
+        </a>
+
+        <a href="vehicles.html?category=Bikes" class="glass-card" style="padding:2rem 1.5rem; text-align:center;">
+          <div
+            style="width:60px; height:60px; border-radius:50%; background:rgba(6, 182, 212, 0.15); display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem auto; font-size:1.6rem; color:var(--accent-cyan)">
+            <i class="fas fa-motorcycle"></i>
+          </div>
+          <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.5rem">Bikes</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary)">Sports, Cruisers, Scooters & Electric Bikes</p>
+          <span
+            style="display:inline-block; margin-top:1rem; font-size:0.85rem; font-weight:700; color:var(--accent-cyan)">From
+            ₹250/day &rarr;</span>
+        </a>
+
+        <a href="vehicles.html?category=Bus" class="glass-card" style="padding:2rem 1.5rem; text-align:center;">
+          <div
+            style="width:60px; height:60px; border-radius:50%; background:rgba(245, 158, 11, 0.15); display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem auto; font-size:1.6rem; color:var(--accent-amber)">
+            <i class="fas fa-bus"></i>
+          </div>
+          <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.5rem">Bus</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary)">Luxury Buses & Passenger Coaches</p>
+          <span
+            style="display:inline-block; margin-top:1rem; font-size:0.85rem; font-weight:700; color:var(--accent-amber)">From
+            ₹1100/day &rarr;</span>
+        </a>
+
+        <a href="vehicles.html?category=Trucks" class="glass-card" style="padding:2rem 1.5rem; text-align:center;">
+          <div
+            style="width:60px; height:60px; border-radius:50%; background:rgba(244, 63, 94, 0.15); display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem auto; font-size:1.6rem; color:var(--accent-rose)">
+            <i class="fas fa-truck"></i>
+          </div>
+          <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.5rem">Trucks</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary)">Mini Trucks, Container Trucks & Heavy Haulers</p>
+          <span
+            style="display:inline-block; margin-top:1rem; font-size:0.85rem; font-weight:700; color:var(--accent-rose)">From
+            ₹2250/day &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Vehicles Grid -->
+  <section class="section-padding" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div
+        style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:2.5rem; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <h2 class="section-title" style="margin-bottom:0.5rem">Featured <span class="text-gradient">Fleet</span></h2>
+          <p style="color:var(--text-secondary)">Hand-picked vehicles ready for immediate reservation.</p>
+        </div>
+        <a href="vehicles.html" class="btn btn-outline">View All Vehicles <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div id="fleet-grid"
+        style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:2rem;">
+        <!-- Dynamically rendered via vehicles.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section-padding">
+    <div class="container text-center">
+      <h2 class="section-title">Why Choose <span class="text-gradient">VehicleRM</span></h2>
+      <p class="section-subtitle">We combine cutting-edge SaaS technology with enterprise-grade fleet safety standards.
+      </p>
+
+      <div
+        style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:2rem; margin-top:3rem;">
+        <div class="glass-card" style="padding:2rem;">
+          <i class="fas fa-shield-alt" style="font-size:2.5rem; color:var(--accent-primary); margin-bottom:1rem"></i>
+          <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:0.75rem">Fully Insured & Sanitized</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary)">Every vehicle undergoes a 50-point safety inspection
+            and deep sanitization before dispatch.</p>
+        </div>
+
+        <div class="glass-card" style="padding:2rem;">
+          <i class="fas fa-receipt" style="font-size:2.5rem; color:var(--accent-cyan); margin-bottom:1rem"></i>
+          <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:0.75rem">Transparent Pricing</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary)">Instant dynamic cost calculation including GST and
+            refundable security deposits. Zero hidden fees.</p>
+        </div>
+
+        <div class="glass-card" style="padding:2rem;">
+          <i class="fas fa-headset" style="font-size:2.5rem; color:var(--accent-emerald); margin-bottom:1rem"></i>
+          <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:0.75rem">24/7 Roadside Support</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary)">Dedicated breakdown assistance, free towing, and
+            immediate vehicle replacement guarantees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section-padding" style="background: var(--bg-secondary);">
+    <div class="container" style="max-width:800px;">
+      <div class="text-center">
+        <h2 class="section-title">Frequently Asked <span class="text-cyan">Questions</span></h2>
+        <p class="section-subtitle">Everything you need to know about renting with VehicleRM.</p>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:1rem; margin-top:2rem;">
+        <div class="glass-card faq-item" style="padding:1.25rem 1.5rem; cursor:pointer;">
+          <div class="faq-question"
+            style="display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:1.1rem;">
+            <span>What documents are required to rent a vehicle?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer" style="margin-top:1rem; font-size:0.95rem; color:var(--text-secondary);">
+            You will need a valid Driving Licence (for motorized vehicles) or a Government Aadhar/Passport ID along with
+            a valid phone number and email address.
+          </div>
+        </div>
+
+        <div class="glass-card faq-item" style="padding:1.25rem 1.5rem; cursor:pointer;">
+          <div class="faq-question"
+            style="display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:1.1rem;">
+            <span>How is the rental price calculated?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer" style="margin-top:1rem; font-size:0.95rem; color:var(--text-secondary);">
+            Total Amount = (Number of Rental Days × Vehicle Price Per Day) + 18% GST + Refundable Security Deposit. The
+            deposit is immediately returned upon vehicle inspection at return time.
+          </div>
+        </div>
+
+        <div class="glass-card faq-item" style="padding:1.25rem 1.5rem; cursor:pointer;">
+          <div class="faq-question"
+            style="display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:1.1rem;">
+            <span>Can I cancel or modify my booking?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer" style="margin-top:1rem; font-size:0.95rem; color:var(--text-secondary);">
+            Yes, bookings can be cancelled anytime prior to pickup approval from your Customer Profile or Booking
+            History tab.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <i class="fas fa-car-side"></i>
+            <span>VehicleRM</span>
+          </a>
+          <p>Next-generation enterprise vehicle rental management ecosystem. Premium mobility for individuals, groups,
+            and businesses.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Fleet Fleet</h4>
+          <ul class="footer-links">
+            <li><a href="vehicles.html?category=Cars">Cars Fleet</a></li>
+            <li><a href="vehicles.html?category=Bikes">Bikes Fleet</a></li>
+            <li><a href="vehicles.html?category=Bus">Bus Fleet</a></li>
+            <li><a href="vehicles.html?category=Trucks">Commercial Trucks</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="booking.html">Calculate & Book</a></li>
+            <li><a href="about.html">About Company</a></li>
+            <li><a href="contact.html">Support & Contact</a></li>
+            <li><a href="admin.html">Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact HQ</h4>
+          <ul class="footer-links" style="font-size:0.9rem">
+            <li><i class="fas fa-map-marker-alt" style="color:var(--accent-primary)"></i> HQ Tech Park, Bengaluru</li>
+            <li><i class="fas fa-phone-alt" style="color:var(--accent-cyan)"></i> +91 98765 43210</li>
+            <li><i class="fas fa-envelope" style="color:var(--accent-emerald)"></i> support@vehiclerm.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 VehicleRM VEHICLE RENTAL SYSTEM. All Rights Reserved.</div>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" class="back-to-top" title="Back to Top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/vehicles.js"></script>
+</body>
+
+</html>
